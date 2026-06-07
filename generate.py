@@ -32,7 +32,7 @@ def combineQuests():
                     data += b"\x00" * (quest_size - size)
                 elif(size > quest_size):
                     data = data[:quest_size]
-                data[0x5A:0x5C] = id.to_bytes(2, byteorder="little")
+                data[0x64:0x66] = id.to_bytes(2, byteorder="little")
                 fp.write(data)
             id += 1
 
